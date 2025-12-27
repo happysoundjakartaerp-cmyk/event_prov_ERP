@@ -1,0 +1,7 @@
+{
+  "name": "ERP-Event-Prov",
+  "description": "Sistem ERP terintegrasi untuk Happy Sound Jakarta berbasis Google Apps Script.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
