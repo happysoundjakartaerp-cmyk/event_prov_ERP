@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Sound Jakarta | ERP System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&display=swap" rel="stylesheet">
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+    <script>
+      /**
+       * Global GAS Runner Helper
+       * Memastikan komunikasi lancar dengan src-gas/Code.gs
+       */
+      window.runGAS = function(fnName, ...args) {
+        return new Promise((resolve, reject) => {
+          if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject)[fnName](...args);
+          } else {
+            // Mode Pengembangan: Simulasi data tanpa menampilkan error/warning yang mengganggu
+            if (fnName === 'getActiveEvents') {
+              resolve([
+                { id: 'TX-001', name: 'Simulasi: Gala Dinner BNI', status: 'Persiapan', location: '-6.2146, 106.8451' },
+                { id: 'TX-002', name: 'Simulasi: Konser Sheila On 7', status: 'On Progress', location: '-6.1256, 106.8362' }
+              ]);
+            } else {
+              resolve({ success: true, status: 'MOCK_OK' });
+            }
+          }
+        });
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #09090b;
+        color: #f4f4f5;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(16, 185, 129, 0.2);
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(16, 185, 129, 0.4);
+      }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-zinc-950">
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
